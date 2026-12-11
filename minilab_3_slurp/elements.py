@@ -11,6 +11,7 @@ class Elements(ElementsBase):
 
         # Main encoder (relative, sends CC 28); press sends CC 118
         self.add_encoder(28, 'Display_Encoder', map_mode=MapMode.LinearBinaryOffset)
+        self.add_encoder(29, 'Display_Encoder_Shift', map_mode=MapMode.LinearBinaryOffset)
         self.add_button(118, 'Display_Encoder_Button')
 
         # Transport / function buttons — MIDI mode, ch9

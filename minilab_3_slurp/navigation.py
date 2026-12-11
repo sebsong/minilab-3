@@ -1,24 +1,19 @@
 from ableton.v3.control_surface import Component
-from ableton.v3.control_surface.controls import ButtonControl
+from ableton.v3.control_surface.controls import EncoderControl
 
 
 class SceneNavigationComponent(Component):
     """Moves the selected scene up or down in the Session View."""
-    scene_up_button = ButtonControl()
-    scene_down_button = ButtonControl()
+    scene_encoder = EncoderControl()
 
-    @scene_up_button.pressed
-    def scene_up_button(self, _):
+    @scene_encoder.value
+    def scene_encoder(self, value, _):
+        if not value:
+            return
+        idx_offset = 1 if value > 0 else -1
+
         scenes = self.song.scenes
         selected = self.song.view.selected_scene
-        idx = list(scenes).index(selected)
-        if idx > 0:
-            self.song.view.selected_scene = scenes[idx - 1]
-
-    @scene_down_button.pressed
-    def scene_down_button(self, _):
-        scenes = self.song.scenes
-        selected = self.song.view.selected_scene
-        idx = list(scenes).index(selected)
-        if idx < len(scenes) - 1:
-            self.song.view.selected_scene = scenes[idx + 1]
+        next_idx = list(scenes).index(selected) + idx_offset
+        if 0 <= next_idx < len(scenes):
+            self.song.view.selected_scene = scenes[next_idx]

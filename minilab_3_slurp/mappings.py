@@ -4,6 +4,10 @@ def create_mappings(cs):
         'View_Control': dict(
             track_encoder='display_encoder',
         ),
+        # Main encoder turn + shift -> previous / next scene
+        'SceneNavigation': dict(
+            scene_encoder='display_encoder_shift'
+        ),
 
         # Transport
         'Transport': dict(
@@ -39,12 +43,6 @@ def create_mappings(cs):
         # Encoder press → solo selected track
         'Solo': dict(
             solo_button='display_encoder_button',
-        ),
-
-        # Arp → scene up, Pad → scene down
-        'SceneNavigation': dict(
-            scene_up_button='arp_button',
-            scene_down_button='pad_button',
         ),
 
         # Bank B pads → clip launch on tracks 1-8 at selected scene row
