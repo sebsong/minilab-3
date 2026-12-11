@@ -1,4 +1,4 @@
-from iamkat_MiniLab_3.midi import (
+from slurp_MiniLab_3.midi import (
     SYSEX_START,
     SYSEX_END,
     SYSEX_HEADER,

@@ -43,7 +43,7 @@ def get_capabilities():
 
 
 def create_instance(c_instance):
-    return IamkatMiniLab3(specification=Specification, c_instance=c_instance)
+    return SlurpMiniLab3(specification=Specification, c_instance=c_instance)
 
 
 class Specification(ControlSurfaceSpecification):
@@ -64,10 +64,10 @@ class Specification(ControlSurfaceSpecification):
     }
 
 
-class IamkatMiniLab3(ControlSurface):
+class SlurpMiniLab3(ControlSurface):
     def __init__(self, *a, **k):
         super().__init__(*a, **k)
-        self._c_instance.log_message('iamkat_MiniLab_3: loaded')
+        self._c_instance.log_message('slurp_MiniLab_3: loaded')
 
     def _do_send_midi(self, midi_event_bytes):
         if midi_event_bytes[0] == SYSEX_START:

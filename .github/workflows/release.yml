@@ -3,7 +3,7 @@ name: Release
 on:
   push:
     tags:
-      - 'v*'
+      - "v*"
 
 jobs:
   release:
@@ -15,12 +15,12 @@ jobs:
 
       - name: Build zip
         run: |
-          zip -r iamkat_MiniLab_3.zip iamkat_MiniLab_3/ \
-            --exclude "iamkat_MiniLab_3/__pycache__/*" \
-            --exclude "iamkat_MiniLab_3/*.pyc"
+          zip -r slurp_MiniLab_3.zip slurp_MiniLab_3/ \
+            --exclude "slurp_MiniLab_3/__pycache__/*" \
+            --exclude "slurp_MiniLab_3/*.pyc"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: iamkat_MiniLab_3.zip
+          files: slurp_MiniLab_3.zip
           generate_release_notes: true

@@ -36,7 +36,7 @@ class TestMonitoringLogic:
 
     def test_only_applies_to_tracks_with_monitoring(self):
         """Master/return tracks don't have current_monitoring_state."""
-        from iamkat_MiniLab_3.monitoring import MonitoringComponent
+        from slurp_MiniLab_3.monitoring import MonitoringComponent
 
         component = MonitoringComponent.__new__(MonitoringComponent)
         track = MagicMock(spec=[])  # no attributes at all

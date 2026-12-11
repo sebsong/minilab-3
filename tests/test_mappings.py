@@ -1,5 +1,5 @@
 from unittest.mock import MagicMock
-from iamkat_MiniLab_3.mappings import create_mappings
+from slurp_MiniLab_3.mappings import create_mappings
 
 
 def mappings():
