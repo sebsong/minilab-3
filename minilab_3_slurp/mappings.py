@@ -1,3 +1,10 @@
+def realign_encoder_values(cs):
+    def inner():
+        for encoder in cs.elements.encoders_raw:
+            encoder.realign_value()
+
+    return inner
+
 def create_mappings(cs):
     return {
         # Main encoder turn → previous / next track
@@ -50,4 +57,10 @@ def create_mappings(cs):
             **{f'clip_launch_{i}_button': f'clip_launch_{i}_button' for i in range(1, 9)}
         ),
 
+        # realign_encoder_values(cs),
+
+        # map encoders to macros
+        'Device': dict(
+            parameter_controls='encoders',
+        ),
     }

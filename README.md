@@ -2,7 +2,10 @@
 
 Forked from https://github.com/lhayhurst/minilab-3-control
 
-good reference:
+good references:
+
+https://github.com/gluon/AbletonLive12_MIDIRemoteScripts/blob/main/MiniLab_3/__init__.py
+
 https://midiremotescripts.structure-void.com/
 
 ## Controls

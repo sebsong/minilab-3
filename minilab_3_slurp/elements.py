@@ -1,4 +1,4 @@
-from ableton.v3.control_surface import MIDI_NOTE_TYPE, ElementsBase, MapMode
+from ableton.v3.control_surface import MIDI_NOTE_TYPE, MIDI_CC_TYPE, ElementsBase, MapMode
 from ableton.v3.control_surface.elements import EncoderElement
 
 NUM_TRACKS = 8
@@ -8,6 +8,8 @@ NUM_SCENES = 1
 class Elements(ElementsBase):
     def __init__(self, *a, **k):
         super().__init__(*a, **k)
+
+        self.add_button(27, 'Shift_Button', msg_type=MIDI_CC_TYPE, channel=0)
 
         # Main encoder (relative, sends CC 28); press sends CC 118
         self.add_encoder(28, 'Display_Encoder', map_mode=MapMode.LinearBinaryOffset)
@@ -33,9 +35,13 @@ class Elements(ElementsBase):
 
         # Rotaries 1-8 (absolute CC, ch0)
         # CCs: 86, 87, 89, 90, 110, 111, 116, 117
-        for i, cc in enumerate((86, 87, 89, 90, 110, 111, 116, 117)):
-            self.add_element(f'Rotary_{i + 1}', EncoderElement, cc,
-                             map_mode=MapMode.Absolute)
+        self.add_matrix(
+            [[86, 87, 89, 90, 110, 111, 116, 117]],
+            'Encoders',
+            msg_type=MIDI_CC_TYPE,
+            element_factory=EncoderElement,
+            map_mode=MapMode.Absolute,
+        )
 
         # Bank B pads — clip launch (notes 44-51, ch9)
         for i, note in enumerate(range(44, 52)):
