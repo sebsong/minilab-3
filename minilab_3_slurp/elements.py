@@ -26,10 +26,10 @@ class Elements(ElementsBase):
         self.add_button(43, 'Tap_Tempo_Button', msg_type=MIDI_NOTE_TYPE, channel=9)
 
         # Faders (DAW mode CCs, ch0)
-        self.add_element('Volume_Fader', EncoderElement, 14)
-        self.add_element('Send_A_Fader', EncoderElement, 15)
-        self.add_element('Send_B_Fader', EncoderElement, 30)
-        self.add_element('Pan_Fader',    EncoderElement, 31)
+        self.add_element('Track_Volume_Fader', EncoderElement, 14)
+        self.add_element('Track_Send_A_Fader', EncoderElement, 15)
+        self.add_element('Track_Send_B_Fader', EncoderElement, 30)
+        self.add_element('Track_Pan_Fader', EncoderElement, 31)
 
         # Rotaries 1-8 (absolute CC, ch0)
         # CCs: 86, 87, 89, 90, 110, 111, 116, 117

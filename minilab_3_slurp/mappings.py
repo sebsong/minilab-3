@@ -9,6 +9,11 @@ def create_mappings(cs):
             scene_encoder='display_encoder_shift'
         ),
 
+        # Encoder press → solo selected track
+        'Solo': dict(
+            solo_button='display_encoder_button',
+        ),
+
         # Transport
         'Transport': dict(
             play_button='play_button',
@@ -26,23 +31,18 @@ def create_mappings(cs):
             record_button='record_button',
         ),
 
-        # Mixer — arm, faders for selected track
+        # Mixer — faders for selected track and main
         'Mixer': dict(
-            target_track_arm_button='delete_button',
-            target_track_volume_control='volume_fader',
-            target_track_send_a_control='send_a_fader',
-            target_track_send_b_control='send_b_fader',
-            target_track_pan_control='pan_fader',
+            target_track_volume_control='track_volume_fader',
+            target_track_send_a_control='track_send_a_fader',
+            target_track_send_b_control='track_send_b_fader',
+            target_track_pan_control='track_pan_fader'
+            # TODO: be cute
         ),
 
         # Undo button → cycle monitoring (In → Auto → Off)
         'Monitoring': dict(
             monitor_button='undo_button',
-        ),
-
-        # Encoder press → solo selected track
-        'Solo': dict(
-            solo_button='display_encoder_button',
         ),
 
         # Bank B pads → clip launch on tracks 1-8 at selected scene row

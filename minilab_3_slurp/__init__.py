@@ -45,7 +45,6 @@ def get_capabilities():
 def create_instance(c_instance):
     return SlurpMiniLab3(specification=Specification, c_instance=c_instance)
 
-
 class Specification(ControlSurfaceSpecification):
     elements_type = Elements
     num_tracks = NUM_TRACKS

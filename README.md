@@ -1,8 +1,9 @@
 # slurp MiniLab 3 — Ableton Live Remote Script
 
-I wrote this for a musician I work with for whom the stock MiniLab 3 control script didn't work:
-they wanted a toggle to arm the track, a toggle to move between input monitoring states, and a
-simpler way to move around tracks — turning the rotary encoder, rather than shift-turning it.
+Forked from https://github.com/lhayhurst/minilab-3-control
+
+good reference:
+https://midiremotescripts.structure-void.com/
 
 ## Controls
 
