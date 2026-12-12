@@ -40,7 +40,7 @@ class Elements(ElementsBase):
             'Encoders',
             msg_type=MIDI_CC_TYPE,
             element_factory=EncoderElement,
-            map_mode=MapMode.Absolute,
+            map_mode=MapMode.LinearBinaryOffset,
         )
 
         # Bank B pads — clip launch (notes 44-51, ch9)
