@@ -14,6 +14,7 @@ from .elements import NUM_SCENES, NUM_TRACKS, Elements
 from .mappings import create_mappings
 from .clip_launch import ClipLaunchComponent
 from .monitoring import MonitoringComponent
+from .macro_controls import MacroControlDeviceComponent
 from .navigation import SceneNavigationComponent
 from .solo import SoloComponent
 from .view_toggle import ViewToggleComponent
@@ -60,6 +61,7 @@ class Specification(ControlSurfaceSpecification):
         'SceneNavigation': SceneNavigationComponent,
         'Solo': SoloComponent,
         'ViewToggle': ViewToggleComponent,
+        'Device': MacroControlDeviceComponent,
     }
 
 
