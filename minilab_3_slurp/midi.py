@@ -2,10 +2,26 @@ from ableton.v3.control_surface.midi import SYSEX_END, SYSEX_START  # noqa: F401
 
 SYSEX_HEADER = (SYSEX_START, 0, 32, 107, 127, 66)
 LED_HEADER = SYSEX_HEADER + (2, 2, 22)
+DISPLAY_HEADER = SYSEX_HEADER + (4, 2, 96)
 
 _make_connection_message = lambda byte: SYSEX_HEADER + (2, 0, 64, 106, byte, SYSEX_END)
 CONNECTION_MESSAGE = _make_connection_message(33)
 DISCONNECTION_MESSAGE = _make_connection_message(32)
+
+def _display_line(text, width):
+    text = text[:width].center(width)
+    return tuple(ord(char) for char in text)
+
+def make_display_message(line_1, line_2):
+    return (
+        DISPLAY_HEADER
+        + (31, 7, 1, 0, 0, 0, 0, 0)  # full-screen text
+        + (1,)
+        + _display_line(line_1, 10)
+        + (0, 2)
+        + _display_line(line_2, 18)
+        + (0, SYSEX_END)
+    )
 
 # LED color messages — sent on connect to color-code each button's function
 # Format: LED_HEADER + (sysex_id, r, g, b, SYSEX_END)  — values 0-127

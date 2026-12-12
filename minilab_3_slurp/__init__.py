@@ -13,6 +13,7 @@ from ableton.v3.control_surface.capabilities import (
 from .elements import NUM_SCENES, NUM_TRACKS, Elements
 from .mappings import create_mappings
 from .clip_launch import ClipLaunchComponent
+from .display import DisplayTextComponent
 from .monitoring import MonitoringComponent
 from .macro_controls import MacroControlDeviceComponent
 from .navigation import SceneNavigationComponent
@@ -69,6 +70,10 @@ class SlurpMiniLab3(ControlSurface):
     def __init__(self, *a, **k):
         super().__init__(*a, **k)
         self._c_instance.log_message('slurp_MiniLab_3: loaded')
+
+    def setup(self):
+        super().setup()
+        self._display = DisplayTextComponent(self._identification)
 
     def _do_send_midi(self, midi_event_bytes):
         if midi_event_bytes[0] == SYSEX_START:
