@@ -12,6 +12,7 @@ from ableton.v3.control_surface.capabilities import (
 
 from .elements import NUM_SCENES, NUM_TRACKS, Elements
 from .mappings import create_mappings
+from .audio_effect import AudioEffectToggleComponent
 from .clip_launch import ClipLaunchComponent
 from .undo import UndoComponent
 from .macro_controls import MacroControlDeviceComponent
@@ -57,6 +58,7 @@ class Specification(ControlSurfaceSpecification):
     component_map = {
         'ClipLaunch': ClipLaunchComponent,
         'Undo': UndoComponent,
+        'AudioEffectToggle': AudioEffectToggleComponent,
         'SceneNavigation': SceneNavigationComponent,
         'Solo': SoloComponent,
         'ViewToggle': ViewToggleComponent,

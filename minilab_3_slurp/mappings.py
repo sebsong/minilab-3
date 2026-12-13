@@ -39,9 +39,8 @@ def create_mappings(cs):
             stop_button='stop_button',
         ),
 
-        # Record button uses View_Based_Recording so it does the right thing
-        # on both audio and MIDI tracks (arms if needed, then records)
-        'View_Based_Recording': dict(
+        # toggle audio effects
+        'AudioEffectToggle': dict(
             record_button='record_button',
         ),
 
