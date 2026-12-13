@@ -69,7 +69,7 @@ class Specification(ControlSurfaceSpecification):
 class SlurpMiniLab3(ControlSurface):
     def __init__(self, *a, **k):
         super().__init__(*a, **k)
-        self._c_instance.log_message('slurp_MiniLab_3: loaded')
+        self._c_instance.log_message('minilab_3_slurp: loaded')
 
     def _do_send_midi(self, midi_event_bytes):
         if midi_event_bytes[0] == SYSEX_START:
