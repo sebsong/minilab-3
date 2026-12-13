@@ -13,7 +13,7 @@ from ableton.v3.control_surface.capabilities import (
 from .elements import NUM_SCENES, NUM_TRACKS, Elements
 from .mappings import create_mappings
 from .clip_launch import ClipLaunchComponent
-from .monitoring import MonitoringComponent
+from .undo import UndoComponent
 from .macro_controls import MacroControlDeviceComponent
 from .navigation import SceneNavigationComponent
 from .solo import SoloComponent
@@ -21,7 +21,6 @@ from .view_toggle import ViewToggleComponent
 from .midi import (
     CONNECTION_MESSAGE,
     DISCONNECTION_MESSAGE,
-    LED_COLORS,
     SYSEX_START,
 )
 
@@ -53,11 +52,11 @@ class Specification(ControlSurfaceSpecification):
     link_session_ring_to_track_selection = True
     create_mappings_function = create_mappings
     identity_response_id_bytes = (0, 32, 107, 2, 0, 4)
-    hello_messages = (CONNECTION_MESSAGE,) + LED_COLORS
+    hello_messages = (CONNECTION_MESSAGE,) #+ LED_COLORS
     goodbye_messages = (DISCONNECTION_MESSAGE,)
     component_map = {
         'ClipLaunch': ClipLaunchComponent,
-        'Monitoring': MonitoringComponent,
+        'Undo': UndoComponent,
         'SceneNavigation': SceneNavigationComponent,
         'Solo': SoloComponent,
         'ViewToggle': ViewToggleComponent,

@@ -14,23 +14,6 @@ def create_mappings(cs):
             solo_button='display_encoder_button',
         ),
 
-        # Transport
-        'Transport': dict(
-            play_button='play_button',
-            stop_button='stop_button',
-        ),
-
-        # Tap button → toggle Session / Arrangement view
-        'ViewToggle': dict(
-            view_toggle_button='tap_tempo_button',
-        ),
-
-        # Record button uses View_Based_Recording so it does the right thing
-        # on both audio and MIDI tracks (arms if needed, then records)
-        'View_Based_Recording': dict(
-            record_button='record_button',
-        ),
-
         # Mixer — faders for selected track and main
         'Mixer': dict(
             target_track_volume_control='track_volume_fader',
@@ -40,9 +23,31 @@ def create_mappings(cs):
             # TODO: be cute
         ),
 
-        # Undo button → cycle monitoring (In → Auto → Off)
-        'Monitoring': dict(
-            monitor_button='undo_button',
+        # map encoders to macros
+        'Device': dict(
+            parameter_controls='encoders',
+            shift_button='shift_button',
+        ),
+
+        'Undo': dict(
+            undo_button='undo_button',
+        ),
+
+        # Transport
+        'Transport': dict(
+            play_button='play_button',
+            stop_button='stop_button',
+        ),
+
+        # Record button uses View_Based_Recording so it does the right thing
+        # on both audio and MIDI tracks (arms if needed, then records)
+        'View_Based_Recording': dict(
+            record_button='record_button',
+        ),
+
+        # Tap button → toggle Session / Arrangement view
+        'ViewToggle': dict(
+            view_toggle_button='tap_tempo_button',
         ),
 
         # Bank B pads → clip launch on tracks 1-8 at selected scene row
@@ -50,9 +55,4 @@ def create_mappings(cs):
             **{f'clip_launch_{i}_button': f'clip_launch_{i}_button' for i in range(1, 9)}
         ),
 
-        # map encoders to macros
-        'Device': dict(
-            parameter_controls='encoders',
-            shift_button='shift_button',
-        ),
     }

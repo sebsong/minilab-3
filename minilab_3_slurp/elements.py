@@ -20,7 +20,7 @@ class Elements(ElementsBase):
         # Physical: Arp=36, Pad=37, Prog/Delete=38, Undo=39, Stop=40, Play=41, Record=42, Tap=43
         self.add_button(36, 'Arp_Button',       msg_type=MIDI_NOTE_TYPE, channel=9)
         self.add_button(37, 'Pad_Button',       msg_type=MIDI_NOTE_TYPE, channel=9)
-        self.add_button(38, 'Delete_Button',    msg_type=MIDI_NOTE_TYPE, channel=9)
+        self.add_button(38, 'Prog_Button',      msg_type=MIDI_NOTE_TYPE, channel=9)
         self.add_button(39, 'Undo_Button',      msg_type=MIDI_NOTE_TYPE, channel=9)
         self.add_button(40, 'Stop_Button',      msg_type=MIDI_NOTE_TYPE, channel=9)
         self.add_button(41, 'Play_Button',      msg_type=MIDI_NOTE_TYPE, channel=9)
