@@ -29,8 +29,9 @@ def create_mappings(cs):
             shift_button='shift_button',
         ),
 
-        'Undo': dict(
-            undo_button='undo_button',
+        # toggle audio effects
+        'AudioEffectToggle': dict(
+            toggle_button='loop_button',
         ),
 
         # Transport
@@ -39,8 +40,7 @@ def create_mappings(cs):
             stop_button='stop_button',
         ),
 
-        # toggle audio effects
-        'AudioEffectToggle': dict(
+        'CaptureMidi': dict(
             record_button='record_button',
         ),
 

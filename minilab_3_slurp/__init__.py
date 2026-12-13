@@ -14,7 +14,7 @@ from .elements import NUM_SCENES, NUM_TRACKS, Elements
 from .mappings import create_mappings
 from .audio_effect import AudioEffectToggleComponent
 from .clip_launch import ClipLaunchComponent
-from .undo import UndoComponent
+from .capture_midi import CaptureMidiComponent
 from .macro_controls import MacroControlDeviceComponent
 from .navigation import SceneNavigationComponent
 from .solo import SoloComponent
@@ -56,13 +56,13 @@ class Specification(ControlSurfaceSpecification):
     hello_messages = (CONNECTION_MESSAGE,) #+ LED_COLORS
     goodbye_messages = (DISCONNECTION_MESSAGE,)
     component_map = {
-        'ClipLaunch': ClipLaunchComponent,
-        'Undo': UndoComponent,
-        'AudioEffectToggle': AudioEffectToggleComponent,
         'SceneNavigation': SceneNavigationComponent,
         'Solo': SoloComponent,
-        'ViewToggle': ViewToggleComponent,
         'Device': MacroControlDeviceComponent,
+        'AudioEffectToggle': AudioEffectToggleComponent,
+        'CaptureMidi': CaptureMidiComponent,
+        'ViewToggle': ViewToggleComponent,
+        'ClipLaunch': ClipLaunchComponent,
     }
 
 

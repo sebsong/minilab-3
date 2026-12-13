@@ -13,10 +13,10 @@ def _audio_effects(devices):
 
 
 class AudioEffectToggleComponent(Component):
-    record_button = ButtonControl()
+    toggle_button = ButtonControl()
 
-    @record_button.pressed
-    def record_button(self, _):
+    @toggle_button.pressed
+    def toggle_button(self, _):
         track = self.song.view.selected_track
         if track is None:
             return
