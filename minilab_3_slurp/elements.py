@@ -18,14 +18,14 @@ class Elements(ElementsBase):
 
         # Transport / function buttons — MIDI mode, ch9
         # Physical: Arp=36, Pad=37, Prog/Delete=38, Loop=39, Stop=40, Play=41, Record=42, Tap=43
-        self.add_button(36, 'Arp_Button',       msg_type=MIDI_NOTE_TYPE, channel=9)
-        self.add_button(37, 'Pad_Button',       msg_type=MIDI_NOTE_TYPE, channel=9)
-        self.add_button(38, 'Prog_Button',      msg_type=MIDI_NOTE_TYPE, channel=9)
-        self.add_button(39, 'Loop_Button',      msg_type=MIDI_NOTE_TYPE, channel=9)
-        self.add_button(40, 'Stop_Button',      msg_type=MIDI_NOTE_TYPE, channel=9)
-        self.add_button(41, 'Play_Button',      msg_type=MIDI_NOTE_TYPE, channel=9)
-        self.add_button(42, 'Record_Button',    msg_type=MIDI_NOTE_TYPE, channel=9)
-        self.add_button(43, 'Tap_Tempo_Button', msg_type=MIDI_NOTE_TYPE, channel=9)
+        self.add_button(36, 'Arp_Button',       msg_type=MIDI_NOTE_TYPE, channel=1)
+        self.add_button(37, 'Pad_Button',       msg_type=MIDI_NOTE_TYPE, channel=1)
+        self.add_button(38, 'Prog_Button',      msg_type=MIDI_NOTE_TYPE, channel=1)
+        self.add_button(39, 'Loop_Button',      msg_type=MIDI_NOTE_TYPE, channel=1)
+        self.add_button(40, 'Stop_Button',      msg_type=MIDI_NOTE_TYPE, channel=1)
+        self.add_button(41, 'Play_Button',      msg_type=MIDI_NOTE_TYPE, channel=1)
+        self.add_button(42, 'Record_Button',    msg_type=MIDI_NOTE_TYPE, channel=1)
+        self.add_button(43, 'Tap_Tempo_Button', msg_type=MIDI_NOTE_TYPE, channel=1)
 
         # Faders (DAW mode CCs, ch0)
         self.add_element('Track_Volume_Fader', EncoderElement, 14)
@@ -46,4 +46,4 @@ class Elements(ElementsBase):
         # Bank B pads — clip launch (notes 44-51, ch9)
         for i, note in enumerate(range(44, 52)):
             self.add_button(note, f'Clip_Launch_{i + 1}_Button',
-                            msg_type=MIDI_NOTE_TYPE, channel=9)
+                            msg_type=MIDI_NOTE_TYPE, channel=1)
